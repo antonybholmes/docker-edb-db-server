@@ -1,3 +1,3 @@
 git pull
 
-ln -d /data ./data
+ln -s /data ./data
