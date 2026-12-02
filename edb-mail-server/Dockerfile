@@ -48,4 +48,5 @@ COPY --from=build-stage /app/version.json ./version.json
 # COPY .env /
 
 ENV BUILD=production
+ENV APP_ENV=production
 CMD ["./edb-mail-server"]
