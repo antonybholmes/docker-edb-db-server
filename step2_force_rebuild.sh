@@ -11,7 +11,9 @@ ssh-add -l
 # start postgres
 docker compose up -d --no-deps --build edb-db
 #docker compose up -d --no-deps --build pgadmin4
-#docker compose build --no-cache edb-mail-server && docker compose up -d --no-deps --force-recreate edb-mail-server
+
+# required if git repositories are cloned since it
+# cannot detect changes automatically, so we force a rebuild
+docker compose build --no-cache edb-mail-server && docker compose up -d --no-deps --force-recreate edb-mail-server
  
-docker compose up -d --no-deps --build edb-mail-server
  
