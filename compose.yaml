@@ -34,6 +34,8 @@ services:
       ssh:
         - default
       dockerfile: edb-mail-server/Dockerfile
+    ports:
+      - "127.0.0.1:8081:8081"
     env_file:
       - ./.env
     volumes:
