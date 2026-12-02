@@ -15,6 +15,7 @@ RUN mkdir -p /root/.ssh && \
 # ADD src/go-sys/ go-sys/
 # ADD src/go-mailserver/ go-mailserver/
 
+WORKDIR /app
 
 
 # get the repositories we need
@@ -24,7 +25,7 @@ git clone git@github.com:antonybholmes/go-mail.git && \
 git clone git@github.com:antonybholmes/go-jobs.git && \
 git clone git@github.com:antonybholmes/go-sys.git
 
-WORKDIR /go-edb-mail-server
+WORKDIR /app/go-edb-mail-server
 
 RUN go mod tidy
 
@@ -34,18 +35,18 @@ RUN CGO_ENABLED=1 GOOS=linux BUILD=production APP_ENV=production go build --tags
 # move app into smaller alpine image
 FROM debian:trixie-20261104-slim AS release-stage
 
-WORKDIR /go-edb-mail-server
+WORKDIR /app 
 
 # need to copy certs for some reason as go email doesn't work without them
 # https://stackoverflow.com/questions/52969195/docker-container-running-golang-http-client-getting-error-certificate-signed-by
 COPY --from=build-stage /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
 
-COPY --from=build-stage /go-edb-mail-server/edb-mail-server ./edb-mail-server
+COPY --from=build-stage /app/go-edb-mail-server/edb-mail-server ./edb-mail-server
 
 # aux files needed by app
-COPY --from=build-stage /go-edb-mail-server/templates/ ./templates/
+COPY --from=build-stage /app/go-edb-mail-server/templates/ ./templates/
 # COPY --from=build-stage /app/consts.env consts.env
-COPY --from=build-stage /go-edb-mail-server/version.json ./version.json
+COPY --from=build-stage /app/go-edb-mail-server/version.json ./version.json
 
 # COPY .env /
 
