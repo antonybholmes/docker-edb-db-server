@@ -2,6 +2,10 @@ set -o allexport
 source .env
 set +o allexport
 
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519
+ssh-add -l
+
 # using --build forces entire image rebuild
 
 # start postgres

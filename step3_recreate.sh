@@ -7,6 +7,6 @@ set +o allexport
 
 # start postgres
 docker compose up -d --no-deps edb-db
-#docker compose up -d --no-deps   pgadmin4
+#docker compose up -d --no-deps pgadmin4
 docker compose up -d --no-deps edb-mail-server
  

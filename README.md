@@ -26,17 +26,19 @@ https://us-east-1.console.aws.amazon.com/vpcconsole/home?region=us-east-1#Endpoi
 UUID=$(sudo blkid -s UUID -o value /dev/nvme1n1)
 echo "UUID=$UUID /data xfs defaults,nofail 0 2" | sudo tee -a /etc/fstab
 
-### Make folders for storing data
+# Run to ensure image can write to external store:
 
-Run to ensure image can write to external store:
 sudo chown -R ec2-user:ec2-user /data
 sudo chmod 755 /data
 
 Symlink local folder to real data folder
-ln -s ./data /data
+ln -s /data ./data
 
 mkdir -p ./data/postgres
 mkdir -p ./data/pgadmin
+
+# for docker
+
 sudo chown 999:999 ./data/postgres
 sudo chown -R 5050:5050 ./data/pgadmin
 
@@ -79,6 +81,11 @@ docker run hello-world
 
 ssh-keygen -t ed25519 -C "antony@antonyholmes.dev"
 cat ~/.ssh/id_ed25519.pub
+
+# fix ssh socket
+
+ssh-add ~/.ssh/id_ed25519
+ssh-add -l
 
 ## install repo
 
