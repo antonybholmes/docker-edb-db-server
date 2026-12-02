@@ -84,8 +84,20 @@ cat ~/.ssh/id_ed25519.pub
 
 # fix ssh socket
 
+eval "$(ssh-agent -s)"
 ssh-add ~/.ssh/id_ed25519
 ssh-add -l
+
+## swap file for small machine
+
+sudo fallocate -l 2G /swapfile
+sudo chmod 600 /swapfile
+sudo mkswap /swapfile
+sudo swapon /swapfile
+
+# Make it permanent across reboots
+
+echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
 
 ## install repo
 
