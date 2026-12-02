@@ -45,6 +45,9 @@ go-sys
 
 .env
 .prod.env
+*.pem
+*.pub
+tests.sh
 
 
 src
