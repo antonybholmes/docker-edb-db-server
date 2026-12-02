@@ -14,7 +14,7 @@ Need to create EC2 Instance endpoint to get access to machines in private subnet
 
 https://us-east-1.console.aws.amazon.com/vpcconsole/home?region=us-east-1#Endpoints:
 
-## Mounting volume
+## Mounting volume optionall add filesystem if it does not exist
 
 1. lsblk
 2. sudo mkfs.xfs /dev/nvme1n1
@@ -41,6 +41,50 @@ sudo chown 999:999 ./data/postgres
 sudo chown -R 5050:5050 ./data/pgadmin
 
 ## Docker
+
+### Ubuntu
+
+# Install prerequisites and add Docker's official GPG key
+
+sudo apt update
+sudo apt install ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+
+# Add the repository to Apt sources:
+
+sudo tee /etc/apt/sources.list.d/docker.sources <<EOF
+Types: deb
+URIs: https://download.docker.com/linux/ubuntu
+Suites: $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}")
+Components: stable
+Architectures: $(dpkg --print-architecture)
+Signed-By: /etc/apt/keyrings/docker.asc
+EOF
+
+# Install Docker Engine, CLI, Containerd, and Docker Compose
+
+sudo apt-get update
+sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+
+sudo systemctl status docker
+sudo systemctl start docker
+
+sudo groupadd docker
+sudo usermod -aG docker $USER
+docker run hello-world
+
+### Make key for github
+
+ssh-keygen -t ed25519 -C "antony@antonyholmes.dev"
+cat ~/.ssh/id_ed25519.pub
+
+## install repo
+
+git clone git@github.com:antonybholmes/docker-edb-db-server.git
+
+## guff for amazon linux which is unreliable
 
 ### Install
 
