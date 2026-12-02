@@ -38,3 +38,4 @@ services:
       - ./.env
     volumes:
       - ./logs:/app/logs
+      - ./jwt.es256.public.pem:/app/jwt.es256.public.pem:ro
