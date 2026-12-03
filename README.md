@@ -14,7 +14,7 @@ Need to create EC2 Instance endpoint to get access to machines in private subnet
 
 https://us-east-1.console.aws.amazon.com/vpcconsole/home?region=us-east-1#Endpoints:
 
-## Mounting volume optionall add filesystem if it does not exist
+## Mounting volume optional add filesystem if it does not exist
 
 1. lsblk
 2. sudo mkfs.xfs /dev/nvme1n1
@@ -28,7 +28,7 @@ echo "UUID=$UUID /data xfs defaults,nofail 0 2" | sudo tee -a /etc/fstab
 
 # Run to ensure image can write to external store:
 
-sudo chown -R ec2-user:ec2-user /data
+sudo chown -R ubuntu:ubuntu /data
 sudo chmod 755 /data
 
 Symlink local folder to real data folder
