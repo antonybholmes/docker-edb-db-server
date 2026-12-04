@@ -24,8 +24,8 @@ services:
       - "127.0.0.1:5434:80"
     volumes:
       - ./data/pgadmin:/var/lib/pgadmin
-  edb-mail-server:
-    container_name: edb-mail-server
+  edb-mail-service:
+    container_name: edb-mail-service
     profiles:
       - prod
       - dev
@@ -33,9 +33,11 @@ services:
       context: .
       ssh:
         - default
-      dockerfile: edb-mail-server/Dockerfile
+      dockerfile: edb-mail-service/Dockerfile
     ports:
       - "127.0.0.1:8081:8081"
+    environment:
+      - APP_ENV="production"
     env_file:
       - ./.env
     volumes:

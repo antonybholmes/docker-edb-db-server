@@ -20,14 +20,14 @@ WORKDIR /app
 
 # get the repositories we need
 RUN --mount=type=ssh \
-git clone git@github.com:antonybholmes/go-edb-mail-server.git && \
+git clone git@github.com:antonybholmes/go-edb-mail-service.git && \
 git clone git@github.com:antonybholmes/go-users.git && \
 git clone git@github.com:antonybholmes/go-web.git && \
 git clone git@github.com:antonybholmes/go-mail.git && \
 git clone git@github.com:antonybholmes/go-jobs.git && \
 git clone git@github.com:antonybholmes/go-sys.git
 
-WORKDIR /app/go-edb-mail-server
+WORKDIR /app/go-edb-mail-service
 
 RUN go mod tidy
 
@@ -45,16 +45,16 @@ WORKDIR /app
 # https://stackoverflow.com/questions/52969195/docker-container-running-golang-http-client-getting-error-certificate-signed-by
 COPY --from=build-stage /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
 
-COPY --from=build-stage /app/go-edb-mail-server/edb-mail-server ./edb-mail-server
+COPY --from=build-stage /app/go-edb-mail-service/edb-mail-server ./edb-mail-server
 
 # aux files needed by app
-COPY --from=build-stage /app/go-edb-mail-server/config/ ./config/
-COPY --from=build-stage /app/go-edb-mail-server/templates/ ./templates/
+COPY --from=build-stage /app/go-edb-mail-service/config/ ./config/
+COPY --from=build-stage /app/go-edb-mail-service/templates/ ./templates/
 # COPY --from=build-stage /app/consts.env consts.env
-COPY --from=build-stage /app/go-edb-mail-server/version.json ./version.json
+COPY --from=build-stage /app/go-edb-mail-service/version.json ./version.json
 
 # COPY .env /
 
-ENV BUILD=production
-ENV APP_ENV=production
-CMD ["./edb-mail-server"]
+# ENV BUILD=production
+# ENV APP_ENV=production
+CMD ["./edb-mail-service"]
