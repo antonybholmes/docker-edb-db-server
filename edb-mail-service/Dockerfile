@@ -48,7 +48,7 @@ COPY --from=build-stage /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
 COPY --from=build-stage /app/go-edb-mail-service/edb-mail-service ./edb-mail-service
 
 # aux files needed by app
-COPY --from=build-stage /app/go-edb-mail-service/config/ ./config/
+COPY --from=build-stage /app/go-edb-mail-service/config.yaml ./config.yaml
 COPY --from=build-stage /app/go-edb-mail-service/templates/ ./templates/
 # COPY --from=build-stage /app/consts.env consts.env
 COPY --from=build-stage /app/go-edb-mail-service/version.json ./version.json
