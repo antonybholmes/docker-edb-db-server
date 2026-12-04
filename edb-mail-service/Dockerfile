@@ -36,7 +36,7 @@ RUN go mod tidy
 # build statically so runs without dependencies
 # use GOGC=20 to control garbage collection threshold
 # use GOMAXPROCS=1 to limit the number of OS threads used by the Go runtime
-RUN CGO_ENABLED=1 GOGC=20 GOMAXPROCS=${BUILD_PROCS} GOOS=linux BUILD=production APP_ENV=production go build --tags "fts5" -o edb-mail-service
+RUN CGO_ENABLED=1 GOGC=20 GOMAXPROCS=${BUILD_PROCS} GOOS=linux go build --tags "fts5" -o edb-mail-service
 
 # move app into smaller alpine image
 FROM debian:trixie-20261104-slim AS release-stage
