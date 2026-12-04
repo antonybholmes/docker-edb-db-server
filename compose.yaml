@@ -31,6 +31,8 @@ services:
       - dev
     build:
       context: .
+      args:
+        - BUILD_PROCS=${BUILD_PROCS:-1}
       ssh:
         - default
       dockerfile: edb-mail-service/Dockerfile
