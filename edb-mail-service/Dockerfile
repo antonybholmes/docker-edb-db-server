@@ -34,7 +34,7 @@ RUN go mod tidy
 # build statically so runs without dependencies
 # use GOGC=20 to control garbage collection threshold
 # use GOMAXPROCS=1 to limit the number of OS threads used by the Go runtime
-RUN CGO_ENABLED=1 GOGC=20 GOMAXPROCS=1 GOOS=linux BUILD=production APP_ENV=production go build --tags "fts5" -o edb-mail-server
+RUN CGO_ENABLED=1 GOGC=20 GOMAXPROCS=1 GOOS=linux BUILD=production APP_ENV=production go build --tags "fts5" -o edb-mail-service
 
 # move app into smaller alpine image
 FROM debian:trixie-20261104-slim AS release-stage
@@ -45,7 +45,7 @@ WORKDIR /app
 # https://stackoverflow.com/questions/52969195/docker-container-running-golang-http-client-getting-error-certificate-signed-by
 COPY --from=build-stage /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
 
-COPY --from=build-stage /app/go-edb-mail-service/edb-mail-server ./edb-mail-server
+COPY --from=build-stage /app/go-edb-mail-service/edb-mail-service ./edb-mail-service
 
 # aux files needed by app
 COPY --from=build-stage /app/go-edb-mail-service/config/ ./config/
