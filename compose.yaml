@@ -10,6 +10,7 @@ services:
     env_file: .env
     ports:
       - "5432:5432"
+    mem_limit: 1g
     shm_size: 256mb
     command: postgres -c config_file=/etc/postgresql/postgresql.conf
     volumes:
@@ -38,6 +39,7 @@ services:
       ssh:
         - default
       dockerfile: edb-mail-service/Dockerfile
+    mem_limit: 256mb
     ports:
       - "127.0.0.1:8081:8081"
     environment:
