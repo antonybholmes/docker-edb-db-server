@@ -43,7 +43,7 @@ services:
     ports:
       - "127.0.0.1:8081:8081"
     environment:
-      APP_ENV: "production"
+      APP_ENV: production
       # Memory limit for go app so it does not exceed the specified limit
       # and crash docker
       AUTOMEMLIMIT: 0.80 # Sets GOMEMLIMIT to ~435MiB (80% of 512m)
